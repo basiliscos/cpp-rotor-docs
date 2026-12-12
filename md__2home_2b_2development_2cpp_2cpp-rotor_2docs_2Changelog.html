@@ -99,7 +99,15 @@ $(function(){initNavTree('md__2home_2b_2development_2cpp_2cpp-rotor_2docs_2Chang
   <div class="headertitle"><div class="title">Changelog </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h2>0.41 (18-May-2026)</h2>
+<div class="textblock"><h2>0.42 (12-Dec-2026)</h2>
+<ul>
+<li>[bugfix] add compatibility with boost 1.87+ (still compatible with previous boost versions) (thanks to @x-labb)</li>
+<li>[bugfix] drop <span class="tt">_WIN32_WINNT=0x600</span>, which should be defined externally, fixes ODR mismatch and crashes (thanks to @x-labb)</li>
+<li>[bugfix] fix <span class="tt">rotor-config.cmake</span> for boost/thread versions (thanks to @x-labb)</li>
+<li>[bugfix, breaking] drop redundant ROTOR_API from inline function</li>
+<li>[bugfix] use more correct thread-unsafety build flag: <span class="tt">ROTOR_BUILD_THREAD_UNSAFE</span> is now also the C++ macro (was <span class="tt">ROTOR_REFCOUNT_THREADUNSAFE</span>)</li>
+</ul>
+<h2>0.41 (18-May-2026)</h2>
 <ul>
 <li>[bugfix] avoid race in <span class="tt">registry</span> plugin during shutdown</li>
 <li>[bugfix] avoid race in <span class="tt">link_client</span> plugin during shutdown</li>

@@ -224,7 +224,7 @@ $(function(){initNavTree('md__2home_2b_2development_2cpp_2cpp-rotor_2docs_2Examp
 </div><!-- fragment --><p>The key moment in the <span class="tt">requests_map_t</span> is <span class="tt"><a class="el" href="namespacerotor.html#aec91617c97b2d340b5a2e3c1a8e7365a" title="timer identifier type in the scope of the actor">rotor::request_id_t</a></span>, which represents timer for each delayed ping response. So, when ping request arrives, timer is spawned and stored with the smart pointer to the original request:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> on_ping(message::ping_t &amp;req) <span class="keyword">noexcept</span> {</div>
 <div class="line">    <span class="keywordflow">if</span> (state != rotor::state_t::OPERATIONAL) {</div>
-<div class="line">        <span class="keyword">auto</span> ec = <a class="code hl_function" href="namespacerotor.html#a1ea17aae3706fe4a637dcf33cce3de19">rotor::make_error_code</a>(rotor::error_code_t::cancelled);</div>
+<div class="line">        <span class="keyword">auto</span> ec = <a class="code hl_function" href="namespacerotor.html#ab12cf5f8f45edd3b1cacce3a2b6acffc">rotor::make_error_code</a>(rotor::error_code_t::cancelled);</div>
 <div class="line">        reply_with_error(req, ec);</div>
 <div class="line">        <span class="keywordflow">return</span>;</div>
 <div class="line">    }</div>
@@ -233,7 +233,7 @@ $(function(){initNavTree('md__2home_2b_2development_2cpp_2cpp-rotor_2docs_2Examp
 <div class="line">    resources-&gt;acquire(resource::timer);</div>
 <div class="line">    requests.emplace(timer_id, message_ptr_t(&amp;req));</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacerotor_html_a1ea17aae3706fe4a637dcf33cce3de19"><div class="ttname"><a href="namespacerotor.html#a1ea17aae3706fe4a637dcf33cce3de19">rotor::make_error_code</a></div><div class="ttdeci">ROTOR_API std::error_code make_error_code(const error_code_t e)</div><div class="ttdoc">makes std::error_code from rotor error code enumerations</div><div class="ttdef"><b>Definition</b> error_code.h:78</div></div>
+<div class="ttc" id="anamespacerotor_html_ab12cf5f8f45edd3b1cacce3a2b6acffc"><div class="ttname"><a href="namespacerotor.html#ab12cf5f8f45edd3b1cacce3a2b6acffc">rotor::make_error_code</a></div><div class="ttdeci">std::error_code make_error_code(const error_code_t e)</div><div class="ttdoc">makes std::error_code from rotor error code enumerations</div><div class="ttdef"><b>Definition</b> error_code.h:78</div></div>
 </div><!-- fragment --><p>As usual with async operations, the timer resource is acquired. However, there is additional check for the actor state, as we don't want even to start async operation (timer), when actor is shutting down; in case actor replies immediately with error.</p>
 <p>The timer handler implementation isn't difficult:</p>
 <div class="fragment"><div class="line"><span class="keywordtype">void</span> on_ping_timer(<a class="code hl_typedef" href="namespacerotor.html#aec91617c97b2d340b5a2e3c1a8e7365a">rotor::request_id_t</a> timer_id, <span class="keywordtype">bool</span> cancelled) <span class="keyword">noexcept</span> {</div>
@@ -247,7 +247,7 @@ $(function(){initNavTree('md__2home_2b_2development_2cpp_2cpp-rotor_2docs_2Examp
 <div class="line">            reply_to(*msg);</div>
 <div class="line">        }</div>
 <div class="line">    } <span class="keywordflow">else</span> {</div>
-<div class="line">        <span class="keyword">auto</span> ec = <a class="code hl_function" href="namespacerotor.html#a1ea17aae3706fe4a637dcf33cce3de19">rotor::make_error_code</a>(rotor::error_code_t::cancelled);</div>
+<div class="line">        <span class="keyword">auto</span> ec = <a class="code hl_function" href="namespacerotor.html#ab12cf5f8f45edd3b1cacce3a2b6acffc">rotor::make_error_code</a>(rotor::error_code_t::cancelled);</div>
 <div class="line">        reply_with_error(*it-&gt;second, ec);</div>
 <div class="line">    }</div>
 <div class="line">    requests.erase(it);</div>
